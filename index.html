@@ -5668,8 +5668,8 @@
   <div class="toast" id="toast">已保存</div>
 
   <script src="data/daily_coefficients_2026.js"></script>
-  <script src="data/target_years.js?v=20260929-4"></script>
-  <script src="data/new_store_investment_return.js"></script>
+  <script src="data/target_years.js?v=20261215-1"></script>
+  <script src="data/new_store_investment_return.js?v=20261215-1"></script>
   <script src="data/opening_execution_template.js"></script>
   <script>
     const STORE_KEY = "panda-store-system-v1";
@@ -5952,15 +5952,15 @@
           brandId: record.brandId,
           brandName: record.brandName,
           storeType: record.storeType,
-          status: isSummary ? "营业中" : (existing.status || "营业中"),
+          status: isSummary ? "营业中" : (existing.status || record.defaultStatus || "营业中"),
           openDate: existing.openDate || "",
-          manager: existing.manager || "",
-          area: existing.area || 0,
-          rent: Math.round(Number(total.rent || 0) / 12),
-          targetProfit: Math.round(Number(currentMonth.profit || 0)),
+          manager: existing.manager || record.defaultManager || "",
+          area: existing.area || record.defaultArea || 0,
+          rent: record.defaultRent || Math.round(Number(total.rent || 0) / 12),
+          targetProfit: record.defaultTargetProfit ?? Math.round(Number(currentMonth.profit || 0)),
           actualProfit: Number(existing.actualProfit || 0),
-          note: existing.note || `来源：${record.brandName || payload.sourceName}`,
-          followStatus: existing.followStatus || "正常",
+          note: existing.note || record.defaultNote || `来源：${record.brandName || payload.sourceName}`,
+          followStatus: existing.followStatus || record.defaultFollowStatus || "正常",
           checks: existing.checks || { cleaning: false, equipment: false, staff: false, material: false, product: false },
           feishuTarget: record,
           target: {
@@ -6193,6 +6193,8 @@
       if (name.includes("二七万达") || name.includes("二七店")) return pick("二七万达", "儿童");
       if (name.includes("美盛天街")) return pick("美盛天街", "儿童");
       if (name.includes("商丘") && name.includes("吾悦")) return pick("商丘吾悦", "儿童") || pick("吾悦", "儿童");
+      if (name.includes("新荣天街")) return pick("新荣天街", "儿童");
+      if (name.includes("梦时代")) return pick("梦时代", "儿童");
       return null;
     }
 
@@ -7649,7 +7651,9 @@
         name => name.includes("高新万达"),
         name => name.includes("二七万达") || name.includes("二七店"),
         name => name.includes("美盛天街"),
-        name => name.includes("商丘") && name.includes("吾悦")
+        name => name.includes("商丘") && name.includes("吾悦"),
+        name => name.includes("新荣天街"),
+        name => name.includes("梦时代")
       ];
       return data.stores
         .filter(store => !String(store.name || "").includes("汇总"))
