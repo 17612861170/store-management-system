@@ -170,7 +170,7 @@
       ["store","month"].forEach(id=>el(id).addEventListener("change",render));
       el("search").addEventListener("input",fillStores);
     }
-    fetch("data/daily_target_planner.json?v=20261220")
+    fetch("data/daily_target_planner.json?v=20261220-2")
       .then(r=>r.json())
       .then(data=>{
         state.data=data; state.records=data.records;
